@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard admin toko APEX MOTOR — kelola produk, statistik inventaris, dan panduan training pengelolaan toko." />
+    <title>Dashboard Toko &amp; Training | APEX MOTOR</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="dashboard">
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+      <div class="nav-inner container">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span class="brand-text">APEX<span class="brand-accent">MOTOR</span></span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+          <a class="nav-link" href="index.html">Beranda</a>
+          <a class="nav-link" href="katalog.html">Katalog Produk</a>
+          <a class="nav-link" href="keranjang.html">Keranjang</a>
+          <a class="nav-link active" href="dashboard.html">Dashboard Toko</a>
+          <a class="nav-link" href="kontak.html">Kontak</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="cart-btn" href="keranjang.html" aria-label="Buka keranjang belanja">
+            <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+          <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= PAGE HERO ================= -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Dashboard Admin</span>
+          <h1 class="page-title">Kelola <span class="text-gold">Toko</span> &amp; Inventaris Anda</h1>
+          <p class="page-desc">Tambah produk baru, pantau nilai inventaris, dan pelajari modul training pengelolaan toko. Semua perubahan tersimpan otomatis di penyimpanan lokal browser Anda.</p>
+        </div>
+      </section>
+
+      <!-- ================= STATISTIK ================= -->
+      <section class="section section-tight">
+        <div class="container">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon" aria-hidden="true">📦</span>
+              <span class="stat-label">Total Produk Aktif</span>
+              <strong class="stat-value" id="statProducts">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-icon" aria-hidden="true">💰</span>
+              <span class="stat-label">Total Nilai Inventaris</span>
+              <strong class="stat-value" id="statInventory">Rp 0</strong>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-icon" aria-hidden="true">🧾</span>
+              <span class="stat-label">Pesanan Simulasi</span>
+              <strong class="stat-value" id="statOrders">0</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MANAJEMEN PRODUK ================= -->
+      <section class="section section-tight">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Manajemen Produk</span>
+            <h2 class="section-title">Tambah &amp; Hapus Produk Katalog</h2>
+          </div>
+
+          <div class="dash-grid">
+            <form class="card" id="productForm" novalidate>
+              <h2 class="card-title">Tambah Produk Baru</h2>
+
+              <div class="field">
+                <label for="productName">Nama Produk</label>
+                <input type="text" id="productName" placeholder="Contoh: Velg Racing Forged 18 Inci" required />
+              </div>
+
+              <div class="field">
+                <label for="productCategory">Kategori</label>
+                <select id="productCategory" required>
+                  <option value="">— Pilih Kategori —</option>
+                  <option value="Mesin">Mesin</option>
+                  <option value="Eksterior">Eksterior</option>
+                  <option value="Interior">Interior</option>
+                  <option value="Perawatan">Perawatan</option>
+                </select>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="productPrice">Harga (Rp)</label>
+                  <input type="number" id="productPrice" min="0" step="1000" placeholder="12500000" required />
+                </div>
+
+                <div class="field">
+                  <label for="productStock">Stok</label>
+                  <input type="number" id="productStock" min="0" step="1" placeholder="8" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="productImage">Upload Gambar (opsional)</label>
+                <input type="file" id="productImage" accept="image/*" />
+                <small class="field-hint"> Format JPG, PNG, atau WEBP. Maksimal 2 MB. Kosongkan jika ingin memakai gambar placeholder otomatis. </small>
+              </div>
+
+              <p class="form-error" id="productError" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-block">Simpan Produk</button>
+            </form>
+
+            <div class="card">
+              <h2 class="card-title">Daftar Produk Tersimpan</h2>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Produk</th>
+                      <th>Kategori</th>
+                      <th>Harga</th>
+                      <th>Stok</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productTableBody"></tbody>
+                </table>
+              </div>
+
+              <p class="empty-inline" id="productTableEmpty" hidden>Belum ada produk tersimpan. Tambahkan produk pertama Anda melalui formulir di samping.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TRAINING & PANDUAN ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Training &amp; Panduan</span>
+            <h2 class="section-title">Modul Pengelolaan Toko</h2>
+            <p class="section-desc">Pelajari langkah demi langkah mengelola katalog, stok, dan pesanan pelanggan.</p>
+          </div>
+
+          <div class="accordion" id="trainingAccordion">
+            <div class="accordion-item">
+              <button class="accordion-header" type="button" aria-expanded="false">
+                <span>
+                  <span class="accordion-number">01</span>
+                  Modul 1 — Cara Menambah &amp; Mengatur Harga Produk
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>Produk baru ditambahkan melalui formulir <strong>"Tambah Produk Baru"</strong> di atas. Setelah disimpan, produk langsung muncul di halaman <em>Katalog Produk</em> dan beranda.</p>
+                  <ol class="module-list">
+                    <li>Isi <strong>Nama Produk</strong> secara deskriptif, sertakan ukuran atau tipe (contoh: "Velg Racing Forged 18 Inci").</li>
+                    <li>Pilih <strong>Kategori</strong> yang sesuai: Mesin, Eksterior, Interior, atau Perawatan.</li>
+                    <li>Masukkan <strong>Harga</strong> dalam Rupiah tanpa titik atau koma (contoh: 12500000).</li>
+                    <li>Isi <strong>Stok</strong> sesuai jumlah unit yang tersedia di gudang.</li>
+                    <li>Opsional: unggah <strong>Gambar Produk</strong> dari perangkat Anda. Jika tidak memilih file, sistem otomatis memakai gambar placeholder.</li>
+                    <li>Klik <strong>Simpan Produk</strong>. Notifikasi konfirmasi akan muncul di tengah layar sebagai tanda berhasil.</li>
+                  </ol>
+                  <p class="module-tip">💡 Tips: Gunakan harga kelipatan 1.000 agar tampilan format Rupiah lebih rapi dan mudah dibaca pelanggan.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header" type="button" aria-expanded="false">
+                <span>
+                  <span class="accordion-number">02</span>
+                  Modul 2 — Manajemen Stok &amp; Kategori Otomotif
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>Stok yang akurat mencegah pesanan gagal. Sistem keranjang otomatis membatasi jumlah pembelian sesuai stok yang tersimpan.</p>
+                  <ul class="module-list">
+                    <li><strong>Mesin</strong> — knalpot, coilover, busi, ECU, dan part performa.</li>
+                    <li><strong>Eksterior</strong> — velg, bodykit, spion, lampu, dan aksesori tampilan.</li>
+                    <li><strong>Interior</strong> — head unit, audio, cover jok, dan panel interior.</li>
+                    <li><strong>Perawatan</strong> — oli, filter, cairan, dan paket servis rutin.</li>
+                  </ul>
+                  <p>
+                    Jika stok suatu produk habis (0), tombol <em>"Tambah ke Keranjang"</em> otomatis berubah menjadi <em>"Stok Habis"</em> dan tidak dapat diklik. Untuk memperbarui stok, hapus produk lama lalu tambahkan kembali dengan
+                    jumlah stok terbaru.
+                  </p>
+                  <p class="module-tip">💡 Tips: Lakukan pengecekan stok mingguan, terutama untuk produk kategori Mesin yang perputarannya cepat.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header" type="button" aria-expanded="false">
+                <span>
+                  <span class="accordion-number">03</span>
+                  Modul 3 — Alur Pemrosesan Pesanan Pelanggan
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>
+                    Setiap pesanan yang dibuat pelanggan melalui halaman keranjang tercatat sebagai
+                    <strong>Pesanan Simulasi</strong> dan dapat dipantau pada kartu statistik di atas.
+                  </p>
+                  <ol class="module-list">
+                    <li><strong>Pelanggan memilih produk</strong> di katalog dan menambahkannya ke keranjang.</li>
+                    <li><strong>Pelanggan membuka halaman keranjang</strong>, mengatur jumlah, lalu mengisi data pengiriman.</li>
+                    <li><strong>Pelanggan menekan "Buat Pesanan"</strong>. Sistem menampilkan konfirmasi dan mengosongkan keranjang.</li>
+                    <li><strong>Admin memverifikasi pesanan</strong> melalui WhatsApp: konfirmasi stok, ongkir final, dan metode pembayaran.</li>
+                    <li><strong>Admin menyiapkan barang</strong>, melakukan packing aman, lalu mengirimkan nomor resi ke pelanggan.</li>
+                    <li><strong>Pesanan selesai</strong> setelah pelanggan mengonfirmasi barang diterima dengan baik.</li>
+                  </ol>
+                  <p class="module-tip">💡 Tips: Simpan riwayat percakapan WhatsApp minimal 30 hari sebagai bukti transaksi dan penanganan garansi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">⚙</span>
+            <span class="brand-text">APEX<span class="brand-accent">MOTOR</span></span>
+          </a>
+          <p class="footer-desc">Destinasi belanja suku cadang dan aksesori otomotif premium. Produk original, harga kompetitif, dan dukungan bengkel mitra profesional.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog Produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="dashboard.html">Dashboard Toko</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="kontak.html">Bantuan Pelanggan</a></li>
+            <li><a href="kontak.html">Garansi Produk</a></li>
+            <li><a href="kontak.html">Pengiriman Suku Cadang</a></li>
+            <li><a href="dashboard.html">Panduan Pengelolaan Toko</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Jam Operasional</h4>
+          <ul class="footer-hours">
+            <li><span>Senin – Jumat</span><strong>08.00 – 20.00</strong></li>
+            <li><span>Sabtu</span><strong>09.00 – 18.00</strong></li>
+            <li><span>Minggu &amp; Hari Libur</span><strong>Tutup</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>&copy; 2025 APEX MOTOR. Seluruh hak cipta dilindungi.</p>
+          <p>Dibangun dengan HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

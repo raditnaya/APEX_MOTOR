@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hubungi APEX MOTOR — alamat showroom, nomor WhatsApp, jam operasional, formulir kontak, dan FAQ seputar pengiriman suku cadang." />
+    <title>Kontak &amp; Bantuan | APEX MOTOR</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="kontak">
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+      <div class="nav-inner container">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span class="brand-text">APEX<span class="brand-accent">MOTOR</span></span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+          <a class="nav-link" href="index.html">Beranda</a>
+          <a class="nav-link" href="katalog.html">Katalog Produk</a>
+          <a class="nav-link" href="keranjang.html">Keranjang</a>
+          <a class="nav-link" href="dashboard.html">Dashboard Toko</a>
+          <a class="nav-link active" href="kontak.html">Kontak</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="cart-btn" href="keranjang.html" aria-label="Buka keranjang belanja">
+            <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+          <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= PAGE HERO ================= -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Kontak &amp; Bantuan</span>
+          <h1 class="page-title">Kami Siap <span class="text-gold">Membantu</span> Anda</h1>
+          <p class="page-desc">Hubungi tim kami untuk konsultasi produk, pengecekan stok, atau klaim garansi.</p>
+        </div>
+      </section>
+
+      <!-- ================= INFORMASI TOKO & FORM ================= -->
+      <section class="section section-tight">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <article class="info-card">
+                <span class="info-icon" aria-hidden="true">📍</span>
+                <h3>Alamat Showroom</h3>
+                <p>
+                  Jl. Raya Otomotif No. 88, Kawasan Industri Mekanik<br />
+                  Kel. Sukamaju, Kec. Cipta Karya, Jakarta Timur 13450
+                </p>
+              </article>
+
+              <article class="info-card">
+                <span class="info-icon" aria-hidden="true">📞</span>
+                <h3>Telepon &amp; WhatsApp</h3>
+                <p>
+                  WhatsApp: 0812-3456-7890<br />
+                  Telepon Kantor: (021) 555-0198<br />
+                  Email: support@apexmotor.id
+                </p>
+              </article>
+
+              <article class="info-card">
+                <span class="info-icon" aria-hidden="true">🕒</span>
+                <h3>Jam Operasional</h3>
+                <p>
+                  Senin – Jumat: 08.00 – 20.00 WIB<br />
+                  Sabtu: 09.00 – 18.00 WIB<br />
+                  Minggu &amp; Hari Libur: Tutup
+                </p>
+              </article>
+
+              <article class="info-card info-card-map">
+                <span class="info-icon" aria-hidden="true">🗺️</span>
+                <h3>Lokasi Bengkel Mitra</h3>
+                <p>
+                  Bengkel mitra terdekat: <strong>Garasi Performance</strong><br />
+                  Jl. Mekanik Raya No. 12, 5 menit dari showroom utama. Melayani pemasangan velg, knalpot, dan coilover.
+                </p>
+              </article>
+            </div>
+
+            <form class="card" id="contactForm" novalidate>
+              <h2 class="card-title">Kirim Pesan</h2>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="contactName">Nama</label>
+                  <input type="text" id="contactName" placeholder="Nama lengkap Anda" required />
+                </div>
+
+                <div class="field">
+                  <label for="contactEmail">Email</label>
+                  <input type="email" id="contactEmail" placeholder="nama@email.com" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contactSubject">Subjek</label>
+                <input type="text" id="contactSubject" placeholder="Contoh: Tanya stok velg 18 inci" required />
+              </div>
+
+              <div class="field">
+                <label for="contactMessage">Pesan</label>
+                <textarea id="contactMessage" rows="6" placeholder="Tuliskan pertanyaan atau kebutuhan Anda di sini..." required></textarea>
+              </div>
+
+              <p class="form-error" id="contactError" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-block">Kirim Pesan</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">FAQ</span>
+            <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+            <p class="section-desc">Jawaban singkat untuk pertanyaan seputar pengiriman dan garansi produk.</p>
+          </div>
+
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <button class="accordion-header" type="button" aria-expanded="false">
+                <span>Berapa lama pengiriman suku cadang ke luar kota?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>
+                    Estimasi pengiriman tergantung kurir yang dipilih: <strong>JNE YES</strong> 1 hari kerja, <strong>SiCepat BEST</strong> 2–3 hari kerja, dan <strong>JNE Reguler</strong> 2–4 hari kerja untuk wilayah Jabodetabek. Untuk
+                    luar Jawa, estimasi 4–7 hari kerja dan akan dikonfirmasi oleh admin sebelum pengiriman.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header" type="button" aria-expanded="false">
+                <span>Apakah part berat seperti coilover dikenakan packing kayu?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>
+                    Ya. Semua part berat seperti <strong>coilover suspension</strong>, <strong>knalpot full system</strong>, dan <strong>velg forged</strong> dikirim dengan packing kayu tambahan serta asuransi pengiriman. Biaya packing kayu
+                    sudah termasuk dalam estimasi ongkos kirim yang dikonfirmasi admin.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header" type="button" aria-expanded="false">
+                <span>Bagaimana prosedur klaim garansi produk?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>
+                    Klaim garansi dapat diajukan maksimal <strong>7 hari</strong> setelah barang diterima. Sertakan video unboxing, foto kerusakan, dan nomor pesanan Anda. Kirim melalui WhatsApp <strong>0812-3456-7890</strong>. Tim kami
+                    akan memeriksa laporan dalam 1×24 jam dan menginformasikan proses penggantian atau perbaikan sesuai ketentuan garansi pabrikan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">⚙</span>
+            <span class="brand-text">APEX<span class="brand-accent">MOTOR</span></span>
+          </a>
+          <p class="footer-desc">Destinasi belanja suku cadang dan aksesori otomotif premium. Produk original, harga kompetitif, dan dukungan bengkel mitra profesional.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog Produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="dashboard.html">Dashboard Toko</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="kontak.html">Bantuan Pelanggan</a></li>
+            <li><a href="kontak.html">Garansi Produk</a></li>
+            <li><a href="kontak.html">Pengiriman Suku Cadang</a></li>
+            <li><a href="dashboard.html">Panduan Pengelolaan Toko</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Jam Operasional</h4>
+          <ul class="footer-hours">
+            <li><span>Senin – Jumat</span><strong>08.00 – 20.00</strong></li>
+            <li><span>Sabtu</span><strong>09.00 – 18.00</strong></li>
+            <li><span>Minggu &amp; Hari Libur</span><strong>Tutup</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>&copy; 2025 APEX MOTOR. Seluruh hak cipta dilindungi.</p>
+          <p>Dibangun dengan HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

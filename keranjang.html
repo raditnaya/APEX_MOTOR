@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Keranjang belanja dan checkout APEX MOTOR — periksa pesanan Anda dan lengkapi data pengiriman." />
+    <title>Keranjang &amp; Checkout | APEX MOTOR</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="keranjang">
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+      <div class="nav-inner container">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span class="brand-text">APEX<span class="brand-accent">MOTOR</span></span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+          <a class="nav-link" href="index.html">Beranda</a>
+          <a class="nav-link" href="katalog.html">Katalog Produk</a>
+          <a class="nav-link active" href="keranjang.html">Keranjang</a>
+          <a class="nav-link" href="dashboard.html">Dashboard Toko</a>
+          <a class="nav-link" href="kontak.html">Kontak</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="cart-btn" href="keranjang.html" aria-label="Buka keranjang belanja">
+            <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+          <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= PAGE HERO ================= -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Keranjang Belanja</span>
+          <h1 class="page-title">Keranjang &amp; <span class="text-gold">Checkout</span></h1>
+          <p class="page-desc">Periksa kembali produk pilihan Anda, lalu lengkapi data pengiriman untuk membuat pesanan.</p>
+        </div>
+      </section>
+
+      <!-- ================= DAFTAR ITEM KERANJANG ================= -->
+      <section class="section section-tight">
+        <div class="container">
+          <div class="table-wrap" id="cartTableWrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Harga</th>
+                  <th>Jumlah</th>
+                  <th>Subtotal</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="cartBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="cartEmpty" hidden>
+            <span class="empty-icon" aria-hidden="true">🛒</span>
+            <h3>Keranjang Anda masih kosong</h3>
+            <p>Yuk pilih produk otomotif terbaik Anda di katalog kami.</p>
+            <a href="katalog.html" class="btn btn-primary btn-sm">Belanja Sekarang</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RINGKASAN & CHECKOUT ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="checkout-grid">
+            <form class="card" id="checkoutForm" novalidate>
+              <h2 class="card-title">Data Pengiriman</h2>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="custName">Nama Penerima</label>
+                  <input type="text" id="custName" name="custName" placeholder="Nama lengkap penerima" required />
+                </div>
+
+                <div class="field">
+                  <label for="custPhone">No. WhatsApp</label>
+                  <input type="tel" id="custPhone" name="custPhone" placeholder="08xxxxxxxxxx" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="custAddress">Alamat Lengkap</label>
+                <textarea id="custAddress" name="custAddress" rows="4" placeholder="Jalan, No. Rumah, Kelurahan, Kecamatan, Kota, Kode Pos" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="custCourier">Pilihan Kurir</label>
+                <select id="custCourier" name="custCourier">
+                  <option value="jne-reg">JNE Reguler (2-4 hari) — Rp 25.000</option>
+                  <option value="jne-yes">JNE YES (1 hari) — Rp 55.000</option>
+                  <option value="sicepat">SiCepat BEST (2-3 hari) — Rp 20.000</option>
+                  <option value="pickup">Ambil di Showroom — Gratis</option>
+                </select>
+              </div>
+
+              <p class="form-error" id="checkoutError" hidden></p>
+            </form>
+
+            <aside class="card summary-card">
+              <h2 class="card-title">Ringkasan Belanja</h2>
+
+              <ul class="summary-list">
+                <li><span>Jumlah Item</span><strong id="summaryItems">0 item</strong></li>
+                <li><span>Subtotal</span><strong id="summarySubtotal">Rp 0</strong></li>
+                <li><span>Ongkos Kirim</span><strong id="summaryShipping">Gratis</strong></li>
+              </ul>
+
+              <div class="summary-total">
+                <span>Total Bayar</span>
+                <strong id="summaryTotal">Rp 0</strong>
+              </div>
+
+              <button type="submit" form="checkoutForm" class="btn btn-primary btn-block" id="placeOrderBtn">Buat Pesanan</button>
+
+              <p class="summary-note">Pembayaran dilakukan setelah pesanan dikonfirmasi oleh admin melalui WhatsApp.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KONFIRMASI PESANAN ================= -->
+      <section class="section section-tight" id="orderConfirmation" hidden>
+        <div class="container">
+          <div class="card confirmation-card">
+            <h2 class="card-title">Pesanan Berhasil Dibuat</h2>
+            <p class="confirmation-text">Terima kasih! Pesanan Anda telah kami terima. Admin akan menghubungi Anda melalui WhatsApp untuk konfirmasi pembayaran dan jadwal pengiriman.</p>
+            <div id="confirmationDetail"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">⚙</span>
+            <span class="brand-text">APEX<span class="brand-accent">MOTOR</span></span>
+          </a>
+          <p class="footer-desc">Destinasi belanja suku cadang dan aksesori otomotif premium. Produk original, harga kompetitif, dan dukungan bengkel mitra profesional.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog Produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="dashboard.html">Dashboard Toko</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="kontak.html">Bantuan Pelanggan</a></li>
+            <li><a href="kontak.html">Garansi Produk</a></li>
+            <li><a href="kontak.html">Pengiriman Suku Cadang</a></li>
+            <li><a href="dashboard.html">Panduan Pengelolaan Toko</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Jam Operasional</h4>
+          <ul class="footer-hours">
+            <li><span>Senin – Jumat</span><strong>08.00 – 20.00</strong></li>
+            <li><span>Sabtu</span><strong>09.00 – 18.00</strong></li>
+            <li><span>Minggu &amp; Hari Libur</span><strong>Tutup</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>&copy; 2025 APEX MOTOR. Seluruh hak cipta dilindungi.</p>
+          <p>Dibangun dengan HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

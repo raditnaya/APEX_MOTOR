@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Katalog produk otomotif APEX MOTOR — cari, filter, dan urutkan suku cadang serta aksesori racing pilihan." />
+    <title>Katalog Produk | APEX MOTOR</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="katalog">
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+      <div class="nav-inner container">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span class="brand-text">APEX<span class="brand-accent">MOTOR</span></span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+          <a class="nav-link" href="index.html">Beranda</a>
+          <a class="nav-link active" href="katalog.html">Katalog Produk</a>
+          <a class="nav-link" href="keranjang.html">Keranjang</a>
+          <a class="nav-link" href="dashboard.html">Dashboard Toko</a>
+          <a class="nav-link" href="kontak.html">Kontak</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="cart-btn" href="keranjang.html" aria-label="Buka keranjang belanja">
+            <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+          <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= PAGE HERO ================= -->
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Katalog Produk</span>
+          <h1 class="page-title">Temukan Komponen <span class="text-gold">Terbaik</span> untuk Kendaraan Anda</h1>
+          <p class="page-desc">Gunakan pencarian, filter kategori, dan pengurutan harga untuk menemukan produk yang paling sesuai.</p>
+        </div>
+      </section>
+
+      <!-- ================= FILTER & KATALOG ================= -->
+      <section class="section section-tight">
+        <div class="container">
+          <div class="filter-panel">
+            <div class="filter-bar">
+              <div class="filter-search">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input type="search" id="searchInput" placeholder="Cari nama produk, misal: velg, oli, coilover..." aria-label="Cari produk" autocomplete="off" />
+              </div>
+
+              <div class="filter-sort">
+                <label for="sortSelect">Urutkan</label>
+                <select id="sortSelect">
+                  <option value="default">Relevansi</option>
+                  <option value="asc">Harga Termurah</option>
+                  <option value="desc">Harga Termahal</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-chips" role="group" aria-label="Filter kategori produk">
+              <button class="chip active" type="button" data-category="Semua">Semua</button>
+              <button class="chip" type="button" data-category="Mesin">Mesin</button>
+              <button class="chip" type="button" data-category="Eksterior">Eksterior</button>
+              <button class="chip" type="button" data-category="Interior">Interior</button>
+              <button class="chip" type="button" data-category="Perawatan">Perawatan</button>
+            </div>
+
+            <p class="result-count" id="resultCount">Memuat produk...</p>
+          </div>
+
+          <div class="product-grid" id="katalogGrid"></div>
+
+          <div class="empty-state" id="katalogEmpty" hidden>
+            <span class="empty-icon" aria-hidden="true">🔎</span>
+            <h3>Produk tidak ditemukan</h3>
+            <p>Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+            <a href="katalog.html" class="btn btn-outline btn-sm">Reset Filter</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">⚙</span>
+            <span class="brand-text">APEX<span class="brand-accent">MOTOR</span></span>
+          </a>
+          <p class="footer-desc">Destinasi belanja suku cadang dan aksesori otomotif premium. Produk original, harga kompetitif, dan dukungan bengkel mitra profesional.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog Produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="dashboard.html">Dashboard Toko</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="kontak.html">Bantuan Pelanggan</a></li>
+            <li><a href="kontak.html">Garansi Produk</a></li>
+            <li><a href="kontak.html">Pengiriman Suku Cadang</a></li>
+            <li><a href="dashboard.html">Panduan Pengelolaan Toko</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Jam Operasional</h4>
+          <ul class="footer-hours">
+            <li><span>Senin – Jumat</span><strong>08.00 – 20.00</strong></li>
+            <li><span>Sabtu</span><strong>09.00 – 18.00</strong></li>
+            <li><span>Minggu &amp; Hari Libur</span><strong>Tutup</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>&copy; 2025 APEX MOTOR. Seluruh hak cipta dilindungi.</p>
+          <p>Dibangun dengan HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
